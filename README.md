@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# Work-Space
-=======
 # Dream Crew Bookings
 
 Dream Crew Bookings is a polished Next.js marketplace foundation for independent professionals and ambitious teams.
@@ -12,7 +9,9 @@ npm install
 npm run dev
 ```
 
-The current UI is intentionally usable without credentials. `.env.example` documents the production integrations from the project brief: Clerk, MongoDB, Resend, Cloudinary, Upstash, and Sentry.
+The current UI is intentionally usable without credentials. `.env.example` documents the production integrations: Clerk, MongoDB, Gmail SMTP, Cloudinary, Upstash, and Sentry.
+
+For Gmail email delivery, use a Google App Password rather than your normal Gmail password. Enable two-step verification on the Gmail account, create an App Password, then set `GMAIL_USER`, `GMAIL_APP_PASSWORD`, and `EMAIL_FROM` in your local `.env` file.
 
 ## Architecture notes
 
@@ -24,4 +23,3 @@ The current UI is intentionally usable without credentials. `.env.example` docum
 ## Next implementation slice
 
 Add Clerk middleware and webhook sync, Mongoose models for users/jobs/applications/payments/credit ledger, then connect the client proposal form and admin payment review to authenticated route handlers.
->>>>>>> 898286e (Initial COmmit)
