@@ -1,15 +1,22 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 
 import { JobCard } from "@/components/job-card";
 import { Badge } from "@/components/ui";
-import { categories, jobs } from "@/lib/data";
+import { categories, jobs as demoJobs, type Job } from "@/lib/data";
 
 export default function JobsPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
+  const [jobs, setJobs] = useState<Job[]>(demoJobs);
+
+  useEffect(() => {
+    fetch("/api/jobs").then((response) => response.ok ? response.json() : null).then((result) => {
+      if (result?.data) setJobs(result.data);
+    }).catch(() => undefined);
+  }, []);
 
   const filteredJobs = useMemo(() => {
     const normalizedQuery = query.toLowerCase();

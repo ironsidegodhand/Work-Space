@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 
 import { Badge } from "@/components/ui";
-import { jobs } from "@/lib/data";
+import { ApplyForm } from "@/components/apply-form";
+import { findJob } from "@/lib/repository";
 
 export default async function JobDetails({
   params,
@@ -18,7 +19,7 @@ export default async function JobDetails({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const job = jobs.find((item) => item.id === id);
+  const job = await findJob(id);
 
   if (!job) {
     return notFound();
@@ -90,12 +91,7 @@ export default async function JobDetails({
 
         <aside className="space-y-4">
           <div className="sticky top-24 rounded-3xl border border-line bg-white p-6 shadow-soft">
-            <Link
-              href="/sign-in"
-              className="block w-full rounded-lg bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-brandDark"
-            >
-              Apply to this job
-            </Link>
+            <ApplyForm jobId={job.id} />
             <p className="mt-3 text-center text-xs leading-5 text-muted">
               Applications use 8 credits. You can review your proposal before submitting.
             </p>

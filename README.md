@@ -9,6 +9,12 @@ npm install
 npm run dev
 ```
 
+Seed the configured MongoDB database with the demo marketplace catalog:
+
+```bash
+npm run seed
+```
+
 The current UI is intentionally usable without credentials. `.env.example` documents the production integrations: Clerk, MongoDB, Gmail SMTP, Cloudinary, Upstash Redis, and Sentry.
 
 ### Upstash setup
@@ -23,10 +29,10 @@ For Gmail email delivery, use a Google App Password rather than your normal Gmai
 
 ## Architecture notes
 
-- Public discovery is server-rendered through `src/app/jobs` and the `/api/jobs` route.
-- Payment submissions are validated server-side with Zod and return `PENDING`; credits must only be allocated by a future authenticated admin approval service.
-- `src/lib/data.ts` is demo content for the first vertical slice. Replace it with Mongoose repositories when `MONGODB_URI` and Clerk are configured; the API boundaries are kept separate so this migration does not touch the UI.
-- Use MongoDB transactions for payment approval + wallet ledger writes, with an idempotency key on the payment transaction hash.
+- Public discovery is served from MongoDB through `src/lib/repository.ts` and `/api/jobs`, with the demo catalog as a local fallback.
+- Clerk owns sign-in and registration at `/sign-in` and `/sign-up`; authenticated users are synchronized into the MongoDB `User` collection on first workspace access.
+- MongoDB models cover users, jobs, applications, payments, and the credit ledger. Applications consume 8 credits and payment submissions are idempotent by transaction hash.
+- Credit purchases remain `PENDING` until an administrator verifies the transaction and credits the user; this is intentionally a manual-review boundary.
 
 ## Next implementation slice
 

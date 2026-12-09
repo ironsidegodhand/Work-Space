@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Menu, Search, Sparkles } from "lucide-react";
+import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 
 export function Navigation() {
   return (
@@ -23,10 +24,8 @@ export function Navigation() {
           <Link href="/jobs" className="hidden items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-canvas sm:flex">
             <Search size={16} /> Search
           </Link>
-          <Link href="/sign-in" className="hidden text-sm font-semibold text-ink sm:block">Sign in</Link>
-          <Link href="/dashboard" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand">
-            Get started
-          </Link>
+          <SignedOut><Link href="/sign-in" className="hidden text-sm font-semibold text-ink sm:block">Sign in</Link><Link href="/sign-up" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand">Get started</Link></SignedOut>
+          <SignedIn><Link href="/dashboard" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand">Workspace</Link><UserButton /></SignedIn>
           <Menu className="md:hidden" size={21} />
         </div>
       </div>

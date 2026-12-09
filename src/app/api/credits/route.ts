@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { auth } from "@clerk/nextjs/server";
 
 import { getCreditPaymentLimiter } from "@/lib/redis";
+import { connectDB } from "@/lib/db";
+import { Payment } from "@/lib/models";
 
 const paymentSchema = z.object({
   packageId: z.string(),
@@ -11,6 +14,8 @@ const paymentSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const { userId } = await auth();
+  if (!userId) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   const limiter = getCreditPaymentLimiter();
 
   if (limiter) {
@@ -41,14 +46,14 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json(
-    {
-      data: {
-        ...parsed.data,
-        status: "PENDING",
-        message: "Payment submitted for administrator review.",
-      },
-    },
-    { status: 201 },
-  );
+  if (!(await connectDB())) return NextResponse.json({ error: "Database is not configured" }, { status: 503 });
+  try {
+    const payment = await Payment.create({ ...parsed.data, userId, status: "PENDING" });
+    return NextResponse.json({ data: { ...payment.toObject(), message: "Payment submitted for administrator review." } }, { status: 201 });
+  } catch (error) {
+    if (error instanceof Error && error.name === "MongoServerError" && (error as { code?: number }).code === 11000) {
+      return NextResponse.json({ error: "That transaction has already been submitted." }, { status: 409 });
+    }
+    return NextResponse.json({ error: "Could not save payment" }, { status: 500 });
+  }
 }
