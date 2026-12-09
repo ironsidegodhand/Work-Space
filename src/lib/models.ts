@@ -37,7 +37,7 @@ applicationSchema.index({ jobId: 1, applicantId: 1 }, { unique: true });
 const paymentSchema = new Schema({
   userId: { type: String, required: true, index: true },
   packageId: { type: String, required: true },
-  network: { type: String, enum: ["TRC20", "ERC20", "SOL"], required: true },
+  network: { type: String, enum: ["BTC", "TRC20", "ERC20", "SOL"], required: true },
   transactionHash: { type: String, required: true, unique: true },
   amount: { type: Number, required: true },
   status: { type: String, enum: ["PENDING", "APPROVED", "REJECTED"], default: "PENDING" },
@@ -51,8 +51,17 @@ const ledgerSchema = new Schema({
   note: { type: String },
 }, { timestamps: true });
 
+const talentProfileSchema = new Schema({
+  clerkId: { type: String, unique: true, sparse: true, index: true },
+  name: { type: String, required: true }, role: { type: String, required: true },
+  location: { type: String, required: true }, rate: { type: String, required: true },
+  image: { type: String, required: true }, skills: { type: [String], default: [] },
+  available: { type: Boolean, default: true }, rating: { type: Number, default: 5 },
+}, { timestamps: true });
+
 export const User = mongoose.models.User || mongoose.model("User", userSchema);
 export const Job = mongoose.models.Job || mongoose.model("Job", jobSchema);
 export const Application = mongoose.models.Application || mongoose.model("Application", applicationSchema);
 export const Payment = mongoose.models.Payment || mongoose.model("Payment", paymentSchema);
 export const CreditLedger = mongoose.models.CreditLedger || mongoose.model("CreditLedger", ledgerSchema);
+export const TalentProfile = mongoose.models.TalentProfile || mongoose.model("TalentProfile", talentProfileSchema);

@@ -18,7 +18,7 @@ const globalWithMongoose = globalThis as typeof globalThis & {
 const cached = (globalWithMongoose.__mongoose ??= { conn: null, promise: null });
 
 export async function connectDB() {
-  if (!uri) return null;
+  if (!uri) throw new Error("MONGODB_URI is required. Configure the database before starting the app.");
   if (cached.conn) return cached.conn;
   if (!cached.promise) {
     cached.promise = mongoose.connect(uri, { bufferCommands: false });

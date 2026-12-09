@@ -6,11 +6,23 @@ import { getCreditPaymentLimiter } from "@/lib/redis";
 import { connectDB } from "@/lib/db";
 import { Payment } from "@/lib/models";
 
+const packageAmounts: Record<string, number> = {
+  starter: 25,
+  momentum: 100,
+  explore: 100,
+  professional: 250,
+  studio: 500,
+};
+
 const paymentSchema = z.object({
-  packageId: z.string(),
-  network: z.enum(["TRC20", "ERC20", "SOL"]),
+  packageId: z.enum(["starter", "momentum", "explore", "professional", "studio"]),
+  network: z.enum(["BTC", "TRC20", "ERC20", "SOL"]),
   transactionHash: z.string().min(8),
   amount: z.number().positive(),
+}).superRefine((payment, context) => {
+  if (packageAmounts[payment.packageId] !== payment.amount) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["amount"], message: "Amount does not match the selected plan." });
+  }
 });
 
 export async function POST(request: Request) {

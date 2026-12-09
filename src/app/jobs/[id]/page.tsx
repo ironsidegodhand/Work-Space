@@ -12,6 +12,8 @@ import {
 import { Badge } from "@/components/ui";
 import { ApplyForm } from "@/components/apply-form";
 import { findJob } from "@/lib/repository";
+import { getAuthenticatedUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export default async function JobDetails({
   params,
@@ -24,6 +26,9 @@ export default async function JobDetails({
   if (!job) {
     return notFound();
   }
+
+  const user = await getAuthenticatedUser();
+  if (user?.credits === 0) redirect(`/pricing?jobId=${encodeURIComponent(job.id)}`);
 
   return (
     <main className="container py-12">

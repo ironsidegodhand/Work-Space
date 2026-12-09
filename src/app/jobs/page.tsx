@@ -5,12 +5,12 @@ import { Search, SlidersHorizontal } from "lucide-react";
 
 import { JobCard } from "@/components/job-card";
 import { Badge } from "@/components/ui";
-import { categories, jobs as demoJobs, type Job } from "@/lib/data";
+import type { Job } from "@/lib/data";
 
 export default function JobsPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
-  const [jobs, setJobs] = useState<Job[]>(demoJobs);
+  const [jobs, setJobs] = useState<Job[]>([]);
 
   useEffect(() => {
     fetch("/api/jobs").then((response) => response.ok ? response.json() : null).then((result) => {
@@ -70,9 +70,6 @@ export default function JobsPage() {
           className="rounded-xl border-0 bg-canvas px-4 py-3 text-sm outline-none"
         >
           <option>All categories</option>
-          {categories.map((item) => (
-            <option key={item.name}>{item.name.split(" & ")[0]}</option>
-          ))}
           {jobCategories.map((item) => (
             <option key={item}>{item}</option>
           ))}
