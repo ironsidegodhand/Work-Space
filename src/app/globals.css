@@ -1,12 +1,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { --font-inter: Arial, sans-serif; --font-manrope: Arial, sans-serif; }
+:root { --font-inter: Arial, sans-serif; --font-manrope: Arial, sans-serif; color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #f6f8f7; color: #172026; font-family: var(--font-inter); }
+body { margin: 0; background: #0b1013; color: #edf4f2; font-family: var(--font-inter); }
 .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
 .display { font-family: var(--font-manrope); letter-spacing: -.055em; }
 .grid-bg { background-image: linear-gradient(rgba(22,140,114,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(22,140,114,.06) 1px, transparent 1px); background-size: 42px 42px; }
 button, a { transition: all .2s ease; }
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 .float { animation: float 5s ease-in-out infinite; }
+
+/* Dark concept surfaces. These semantic overrides keep the existing layout
+   components consistent without requiring every page to be rewritten. */
+.bg-white { background-color: #121a1f !important; color: #edf4f2; }
+.bg-white\/90 { background-color: rgba(11, 16, 19, .92) !important; }
+.bg-canvas { background-color: #0e1418 !important; }
+.bg-mint { background-color: #163a35 !important; }
+.text-ink { color: #edf4f2 !important; }
+.text-muted { color: #91a0a6 !important; }
+.border-line { border-color: #28343a !important; }
+.shadow-soft { box-shadow: 0 16px 50px rgba(0, 0, 0, .28) !important; }
+input, textarea, select { color: #edf4f2; }
+select option { background: #121a1f; color: #edf4f2; }
+::placeholder { color: #718087; }
