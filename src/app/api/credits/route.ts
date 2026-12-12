@@ -4,7 +4,8 @@ import { auth } from "@clerk/nextjs/server";
 
 import { getCreditPaymentLimiter } from "@/lib/redis";
 import { connectDB } from "@/lib/db";
-import { Payment } from "@/lib/models";
+import { Payment, User } from "@/lib/models";
+import { sendAdminPaymentNotification, sendPaymentStatusEmail } from "@/lib/email";
 
 const packageAmounts: Record<string, number> = {
   starter: 25,
@@ -61,6 +62,11 @@ export async function POST(request: Request) {
   if (!(await connectDB())) return NextResponse.json({ error: "Database is not configured" }, { status: 503 });
   try {
     const payment = await Payment.create({ ...parsed.data, userId, status: "PENDING" });
+    const recipient = await User.findOne({ clerkId: userId }, { email: 1, name: 1 }).lean() as { email?: string; name?: string } | null;
+    if (recipient?.email) {
+      try { await sendPaymentStatusEmail({ to: recipient.email, name: recipient.name || "there", amount: payment.amount, packageId: payment.packageId, status: "PENDING", transactionHash: payment.transactionHash, network: payment.network }); } catch (error) { console.error("Payment pending email failed", error); }
+    }
+    try { await sendAdminPaymentNotification({ userId, userEmail: recipient?.email, amount: payment.amount, packageId: payment.packageId, network: payment.network, transactionHash: payment.transactionHash }); } catch (error) { console.error("Admin payment notification failed", error); }
     return NextResponse.json({ data: { ...payment.toObject(), message: "Payment submitted for administrator review." } }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && error.name === "MongoServerError" && (error as { code?: number }).code === 11000) {

@@ -16,17 +16,29 @@ export async function POST(request: Request) {
   const job = await Job.findOne({ $or: [{ externalId: parsed.data.jobId }, { _id: parsed.data.jobId }] });
   if (!job) return NextResponse.json({ error: "Job not found" }, { status: 404 });
 
-  const user = await User.findOne({ clerkId: userId });
+  const [balance] = await CreditLedger.aggregate([
+    { $match: { userId, type: { $in: ["PURCHASE", "APPLICATION", "ADJUSTMENT"] } } },
+    { $group: { _id: null, total: { $sum: "$amount" } } },
+  ]);
+  const realCredits = Math.max(0, balance?.total ?? 0);
+  const user = await User.findOneAndUpdate(
+    { clerkId: userId },
+    { $set: { credits: realCredits } },
+    { new: true },
+  );
   if (!user || user.credits < 8) return NextResponse.json({ error: "You need 8 credits to apply." }, { status: 402 });
+  const chargedUser = await User.findOneAndUpdate({ clerkId: userId, credits: { $gte: 8 } }, { $inc: { credits: -8 } }, { new: true });
+  if (!chargedUser) return NextResponse.json({ error: "You need 8 credits to apply." }, { status: 402 });
   try {
     const application = await Application.create({ ...parsed.data, jobId: job._id, applicantId: userId });
-    await User.updateOne({ clerkId: userId }, { $inc: { credits: -8 } });
     await CreditLedger.create({ userId, amount: -8, type: "APPLICATION", referenceId: String(application._id), note: `Application for ${job.title}` });
     return NextResponse.json({ data: application }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && error.name === "MongoServerError" && (error as { code?: number }).code === 11000) {
+      await User.updateOne({ clerkId: userId }, { $inc: { credits: 8 } });
       return NextResponse.json({ error: "You have already applied to this job." }, { status: 409 });
     }
+    await User.updateOne({ clerkId: userId }, { $inc: { credits: 8 } });
     return NextResponse.json({ error: "Could not submit application" }, { status: 500 });
   }
 }

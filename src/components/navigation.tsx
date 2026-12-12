@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Menu, Search, Sparkles } from "lucide-react";
+import { Menu, Search, Sparkles, WalletCards } from "lucide-react";
 import { UserButton } from "@clerk/nextjs";
-import { auth } from "@clerk/nextjs/server";
+import { getAuthenticatedUser } from "@/lib/auth";
 
 export async function Navigation() {
-  const { userId } = await auth();
+  const user = await getAuthenticatedUser().catch(() => null);
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
@@ -27,7 +27,7 @@ export async function Navigation() {
           <Link href="/jobs" className="hidden items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-canvas sm:flex">
             <Search size={16} /> Search
           </Link>
-          {userId ? <><Link href="/dashboard" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand">Workspace</Link><UserButton /></> : <><Link href="/sign-in" className="hidden text-sm font-semibold text-ink sm:block">Sign in</Link><Link href="/sign-up" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand">Get started</Link></>}
+          {user ? <><Link href="/dashboard/credits" className="flex items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-brand hover:text-brand" title="Available credits"><WalletCards size={16} /> {user.credits} credits</Link>{user.role === "ADMIN" && <Link href="/admin" className="rounded-lg border border-brand/30 bg-mint px-3 py-2.5 text-sm font-semibold text-brand hover:bg-brand hover:text-white">Admin</Link>}<Link href="/dashboard" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand">Workspace</Link><UserButton /></> : <><Link href="/sign-in" className="hidden text-sm font-semibold text-ink sm:block">Sign in</Link><Link href="/sign-up" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand">Get started</Link></>}
           <Menu className="md:hidden" size={21} />
         </div>
       </div>

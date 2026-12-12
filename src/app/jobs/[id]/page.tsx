@@ -28,7 +28,7 @@ export default async function JobDetails({
   }
 
   const user = await getAuthenticatedUser();
-  if (user?.credits === 0) redirect(`/pricing?jobId=${encodeURIComponent(job.id)}`);
+  if (user && user.credits < 8) redirect(`/pricing?jobId=${encodeURIComponent(job.id)}`);
 
   return (
     <main className="container py-12">

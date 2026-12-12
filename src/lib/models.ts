@@ -5,7 +5,8 @@ const userSchema = new Schema({
   email: { type: String, required: true },
   name: { type: String, default: "" },
   role: { type: String, enum: ["TALENT", "CLIENT", "ADMIN"], default: "TALENT" },
-  credits: { type: Number, default: 42 },
+  // Credits are granted only when an administrator approves a payment.
+  credits: { type: Number, default: 0, min: 0 },
 }, { timestamps: true });
 
 const jobSchema = new Schema({
