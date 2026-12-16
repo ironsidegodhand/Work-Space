@@ -24,3 +24,19 @@ button, a { transition: all .2s ease; }
 input, textarea, select { color: #edf4f2; }
 select option { background: #121a1f; color: #edf4f2; }
 ::placeholder { color: #718087; }
+
+/* Prototype-inspired dashboard keeps the app's dark product theme. */
+.dashboard-shell { background: #0b1013 !important; color: #edf4f2 !important; }
+.dashboard-shell aside { background: #121a1f !important; border-color: #28343a !important; }
+.dashboard-shell header { border-color: #28343a !important; }
+.dashboard-shell .bg-white { background: #121a1f !important; color: #edf4f2 !important; }
+.dashboard-shell [class*="bg-[#f8faf9]"], .dashboard-shell [class*="bg-[#f4f6f7]"] { background: #0b1013 !important; }
+.dashboard-shell [class*="border-[#e5e9e8]"], .dashboard-shell [class*="border-[#e1e7e5]"], .dashboard-shell [class*="border-[#e8eceb]"], .dashboard-shell [class*="border-[#eef1f0]"], .dashboard-shell [class*="border-[#e2e8e5]"] { border-color: #28343a !important; }
+.dashboard-shell [class*="text-[#17201e]"] { color: #edf4f2 !important; }
+.dashboard-shell [class*="text-[#6d7977]"], .dashboard-shell [class*="text-[#76827f]"], .dashboard-shell [class*="text-[#8b9693]"], .dashboard-shell [class*="text-[#9aa5a2]"], .dashboard-shell [class*="text-[#98a29f]"], .dashboard-shell [class*="text-[#a4afac]"] { color: #91a0a6 !important; }
+.dashboard-shell [class*="bg-[#eff9f5]"], .dashboard-shell [class*="bg-[#eef8f5]"] { background: #163a35 !important; }
+.dashboard-shell [class*="bg-[#eef5ff]"], .dashboard-shell [class*="bg-[#b8dcf8]"] { background: #17364c !important; }
+.dashboard-shell [class*="bg-[#2379e8]"] { background: #168c72 !important; }
+.dashboard-shell [class*="hover:bg-[#1768d5]"]:hover { background: #27b992 !important; }
+.dashboard-shell input { color: #edf4f2 !important; }
+.dashboard-shell input::placeholder { color: #718087 !important; }

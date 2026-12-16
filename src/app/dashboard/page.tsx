@@ -53,7 +53,7 @@ export default async function Dashboard() {
     ["Response rate", "0%", Clock3, "No responses yet"],
   ] as const;
 
-  return <main className="min-h-[calc(100vh-72px)] bg-[#f4f6f7] text-[#17201e]">
+  return <main className="dashboard-shell min-h-[calc(100vh-72px)] bg-[#f4f6f7] text-[#17201e]">
     <div className="mx-auto flex max-w-[1440px] gap-0 px-0 lg:px-5 xl:px-8">
       <aside className="hidden w-[220px] shrink-0 border-r border-[#e5e9e8] bg-[#f8faf9] px-4 py-6 lg:block">
         <div className="flex items-center gap-2 px-3 text-sm font-extrabold tracking-tight"><span className="grid h-8 w-8 place-items-center rounded-lg bg-[#27b992] text-white"><Sparkles size={16}/></span> My workspace</div>
