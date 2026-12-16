@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Navigation } from "@/components/navigation";
+import { ActivationPaymentBanner } from "@/components/activation-payment-banner";
 import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { Suspense } from 'react'
 
@@ -18,6 +19,7 @@ export default function RootLayout({
       <html lang="en">
       <body>
           <Navigation />
+          <ActivationPaymentBanner />
           {children}
         </body>
       </html>

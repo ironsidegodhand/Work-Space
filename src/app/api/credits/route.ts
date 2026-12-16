@@ -10,7 +10,7 @@ import { sendAdminPaymentNotification, sendPaymentStatusEmail } from "@/lib/emai
 const packageAmounts: Record<string, number> = {
   starter: 25,
   momentum: 100,
-  explore: 100,
+  explore: 200,
   professional: 250,
   studio: 500,
 };
