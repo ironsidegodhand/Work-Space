@@ -6,6 +6,8 @@ const isProtectedRoute = createRouteMatcher([
   "/admin(.*)",
   "/api/applications(.*)",
   "/api/credits(.*)",
+  "/api/chat(.*)",
+  "/api/activity(.*)",
   "/api/admin(.*)",
 ]);
 

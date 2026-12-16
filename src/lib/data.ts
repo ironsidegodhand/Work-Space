@@ -12,6 +12,38 @@ export type Job = {
   posted: string;
   featured?: boolean;
   description: string;
+  overview?: string;
+  requirements?: string[];
+  responsibilities?: string[];
+  deliverables?: string[];
+  acceptanceCriteria?: string[];
+  experienceLevel?: string;
+  commitment?: string;
+  paymentStructure?: string;
+  milestones?: { title: string; detail: string; amount: string }[];
+};
+
+export const marketplaceCategories = [
+  "Web, Mobile & Software Development", "Design & Creative", "Writing & Translation",
+  "Sales & Marketing", "Digital Marketing", "Admin Support", "Customer Service",
+  "Data Entry & Research", "Finance & Accounting", "Engineering & Architecture",
+  "Video Editing & Animation", "AI & Machine Learning", "Business Consulting",
+  "Virtual Assistance", "Quality Assurance & Software Testing",
+];
+
+const projectDetails = (category: string, title: string) => {
+  const testing = category.includes("Testing");
+  return {
+    overview: `We are looking for a dependable specialist to lead ${title.toLowerCase()} from a clear brief to a polished handoff. You will work with a collaborative client team, share progress early, and leave behind work that is ready to use.`,
+    requirements: testing ? ["Document reproducible issues with clear evidence", "Cover priority workflows across agreed devices", "Communicate blockers within one business day"] : ["Relevant portfolio or demonstrated experience", "Strong written communication and ownership", "Comfort working asynchronously with client feedback"],
+    responsibilities: testing ? ["Review key pages and user workflows", "Log bugs with severity, steps and expected behavior", "Verify fixes and provide a final quality summary"] : ["Translate the brief into a practical work plan", "Share drafts or progress at agreed checkpoints", "Deliver organized, production-ready files and documentation"],
+    deliverables: testing ? ["Prioritized bug report", "Workflow coverage matrix", "Final QA summary and recommendations"] : ["Project plan and kickoff notes", "Working drafts with revision rounds", "Final assets and handoff documentation"],
+    acceptanceCriteria: ["Deliverables match the agreed scope", "Client can review and use the final files", "Open feedback is resolved or documented for the next phase"],
+    experienceLevel: "Intermediate to expert",
+    commitment: testing ? "Up to 4 hours/day during active test cycles" : "Flexible, deliverable-based schedule",
+    paymentStructure: "Milestone-based payments with approval at each stage",
+    milestones: testing ? [{ title: "Coverage plan", detail: "Map pages, workflows and test scenarios", amount: "20%" }, { title: "Testing cycle", detail: "Execute tests and submit prioritized findings", amount: "50%" }, { title: "Verification & handoff", detail: "Retest fixes and deliver final documentation", amount: "30%" }] : [{ title: "Discovery & plan", detail: "Align on goals, references and delivery plan", amount: "20%" }, { title: "First delivery", detail: "Share the first complete working direction", amount: "40%" }, { title: "Final handoff", detail: "Apply revisions and package final deliverables", amount: "40%" }],
+  };
 };
 
 const images = [
@@ -35,6 +67,7 @@ const featuredJobs: Job[] = [
     posted: "2h ago",
     featured: true,
     description: "We are looking for a thoughtful product designer to shape the next generation of tools for climate-conscious businesses.",
+    ...projectDetails("Design & Creative", "a climate fintech app redesign"),
   },
   {
     id: "j2",
@@ -50,6 +83,7 @@ const featuredJobs: Job[] = [
     posted: "5h ago",
     featured: true,
     description: "We need a senior frontend engineer to turn our brand system into a polished marketing site with a CMS.",
+    ...projectDetails("Web, Mobile & Software Development", "a fast, accessible marketing site"),
   },
   {
     id: "j3",
@@ -64,6 +98,7 @@ const featuredJobs: Job[] = [
     image: images[2],
     posted: "1d ago",
     description: "Own our welcome, post-purchase and win-back journeys from strategy through launch.",
+    ...projectDetails("Digital Marketing", "lifecycle email strategy"),
   },
   {
     id: "j4",
@@ -78,6 +113,7 @@ const featuredJobs: Job[] = [
     image: images[1],
     posted: "1d ago",
     description: "Join a small product team building calm, delightful mobile experiences for everyday wellness.",
+    ...projectDetails("Web, Mobile & Software Development", "a wellness mobile app"),
   },
   {
     id: "j5",
@@ -92,6 +128,7 @@ const featuredJobs: Job[] = [
     image: images[0],
     posted: "2d ago",
     description: "Create a warm, distinctive identity system that feels at home on shelves and in digital spaces.",
+    ...projectDetails("Design & Creative", "a coffee roaster brand identity"),
   },
   {
     id: "j6",
@@ -106,20 +143,21 @@ const featuredJobs: Job[] = [
     image: images[2],
     posted: "3d ago",
     description: "Build a research-backed editorial engine that helps operations leaders make better decisions.",
+    ...projectDetails("Digital Marketing", "a B2B content engine"),
   },
 ];
 
 const catalog = [
-  ["Web Development", "Shopify storefront optimization", "React, Shopify"],
-  ["Software Engineering", "API integration engineer for a growing SaaS", "Node.js, REST APIs"],
-  ["AI & Machine Learning", "Prototype a customer support classification model", "Python, OpenAI"],
-  ["Graphic Design", "Social campaign graphics for a new product launch", "Illustrator, Photoshop"],
-  ["Content Writing", "Long-form editorial writer for a technology newsletter", "Writing, Research"],
-  ["Video Editing", "Edit a founder story into short-form social clips", "Premiere Pro, Motion"],
+  ["Web, Mobile & Software Development", "Shopify storefront optimization", "React, Shopify"],
+  ["AI & Machine Learning", "Customer support classification model", "Python, Machine Learning"],
+  ["Design & Creative", "Social campaign graphics for a product launch", "Figma, Illustration"],
+  ["Writing & Translation", "Long-form editorial writer for a technology newsletter", "Writing, Research"],
+  ["Video Editing & Animation", "Founder story into short-form social clips", "Premiere Pro, Motion"],
   ["Virtual Assistance", "Operations assistant for a distributed team", "Notion, Operations"],
-  ["Cybersecurity", "Security review for a consumer web application", "OWASP, Auditing"],
-  ["Cloud Engineering", "Improve observability across AWS services", "AWS, Terraform"],
-  ["Accounting", "Monthly bookkeeping for a creative studio", "QuickBooks, Xero"],
+  ["Finance & Accounting", "Monthly bookkeeping for a creative studio", "QuickBooks, Xero"],
+  ["Quality Assurance & Software Testing", "Cross-browser QA for a consumer web application", "QA, Bug Reporting"],
+  ["Engineering & Architecture", "Sustainable workspace concept and drawings", "AutoCAD, Architecture"],
+  ["Business Consulting", "Go-to-market plan for a growing SaaS", "Strategy, Research"],
 ] as const;
 
 const companies = ["Northwind", "Luma", "Cedar & Co.", "Brightline", "Common Ground"];
@@ -141,6 +179,7 @@ const generatedJobs: Job[] = Array.from({ length: 60 }, (_, index) => {
     image: images[index % images.length],
     posted: `${index + 1}d ago`,
     description: `We are looking for an experienced collaborator to help ${title.toLowerCase()}. You will partner with a thoughtful team, bring strong craft, and leave the work better than you found it.`,
+    ...projectDetails(category, title),
   };
 });
 

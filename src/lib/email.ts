@@ -48,3 +48,20 @@ export async function sendAdminPaymentNotification(args: { userId: string; userE
   const content = paymentEmail({ ...args, name: "admin", status: "PENDING", admin: true });
   await config.transporter.sendMail({ from: config.from, to: ADMIN_NOTIFICATION_EMAIL, subject: `New payment awaiting approval · $${args.amount}`, ...content });
 }
+
+export async function sendChatMessageEmail(args: { to: string; recipientName: string; senderName: string; text: string; chatUrl: string }) {
+  const config = mailer();
+  if (!config) { console.warn("Chat email skipped: Gmail SMTP is not configured."); return; }
+  const safeRecipient = escapeHtml(args.recipientName || "there");
+  const safeSender = escapeHtml(args.senderName || "A member");
+  const safeText = escapeHtml(args.text);
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const actionUrl = `${appUrl}${args.chatUrl}`;
+  await config.transporter.sendMail({
+    from: config.from,
+    to: args.to,
+    subject: `New message from ${args.senderName} · Dream Crew Bookings`,
+    text: `Hi ${args.recipientName || "there"},\n\n${args.senderName} sent you a new message:\n\n${args.text}\n\nOpen chat: ${actionUrl}`,
+    html: `<!doctype html><html><body style="margin:0;background:#f5f7f6;font-family:Arial,sans-serif;color:#18201d"><div style="padding:32px 16px"><div style="max-width:600px;margin:auto;background:#fff;border:1px solid #e4e9e6;border-radius:18px;overflow:hidden"><div style="padding:24px 28px;background:#14201c;color:#fff"><div style="font-size:12px;letter-spacing:2px;color:#8ce6c4;font-weight:700">DREAM CREW BOOKINGS</div><h1 style="margin:12px 0 0;font-size:25px">New chat message</h1></div><div style="padding:28px"><p style="font-size:16px;margin:0 0 12px">Hi ${safeRecipient},</p><p style="font-size:15px;line-height:1.6;margin:0 0 18px"><strong>${safeSender}</strong> sent you a message:</p><div style="padding:16px;border-left:4px solid #087f5b;background:#f5f7f6;font-size:15px;line-height:1.6;white-space:pre-wrap">${safeText}</div><a href="${escapeHtml(actionUrl)}" style="display:inline-block;margin-top:26px;padding:13px 18px;border-radius:9px;background:#087f5b;color:#fff;text-decoration:none;font-weight:700">Open chat</a><p style="margin:26px 0 0;color:#718078;font-size:12px;line-height:1.5">This is an automated notification from Dream Crew Bookings.</p></div></div></div></body></html>`,
+  });
+}

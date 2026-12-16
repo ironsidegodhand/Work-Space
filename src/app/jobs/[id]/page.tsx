@@ -28,8 +28,6 @@ export default async function JobDetails({
   }
 
   const user = await getAuthenticatedUser();
-  if (user && user.credits < 8) redirect(`/pricing?jobId=${encodeURIComponent(job.id)}`);
-
   return (
     <main className="container py-12">
       <Link
@@ -73,16 +71,16 @@ export default async function JobDetails({
             </div>
             <div>
               <div className="text-xs uppercase tracking-wider text-muted">Experience</div>
-              <div className="mt-1 font-bold">Expert</div>
+              <div className="mt-1 font-bold">{job.experienceLevel}</div>
             </div>
           </div>
 
-          <h2 className="display text-xl font-bold">About the project</h2>
-          <p className="mt-4 leading-8 text-muted">
-            {job.description} We value clear thinking, strong communication, and a genuine
-            care for the details. You will work closely with our small, senior team and have
-            room to make a visible impact from day one.
-          </p>
+          <h2 className="display text-xl font-bold">Project overview</h2>
+          <p className="mt-4 leading-8 text-muted">{job.overview || job.description}</p>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {([["What you’ll do", job.responsibilities], ["What you’ll deliver", job.deliverables], ["Client requirements", job.requirements], ["Acceptance criteria", job.acceptanceCriteria]] as Array<[string, string[] | undefined]>).map(([title, items]: [string, string[] | undefined]) => <section key={String(title)}><h2 className="display text-lg font-bold">{title}</h2><ul className="mt-4 space-y-3 text-sm leading-6 text-muted">{(items || []).map((item) => <li key={item} className="flex gap-2"><CheckCircle2 size={16} className="mt-1 shrink-0 text-brand" />{item}</li>)}</ul></section>)}
+          </div>
 
           <h2 className="display mt-10 text-xl font-bold">Skills and expertise</h2>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -92,13 +90,15 @@ export default async function JobDetails({
               </Badge>
             ))}
           </div>
+
+          <section className="mt-10 rounded-2xl bg-canvas p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="display text-xl font-bold">Milestone plan</h2><p className="mt-1 text-sm text-muted">{job.paymentStructure}</p></div><Badge>{job.commitment}</Badge></div><div className="mt-6 space-y-3">{(job.milestones || []).map((milestone, index) => <div key={milestone.title} className="flex items-center gap-4 rounded-xl border border-line bg-white p-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-mint text-sm font-bold text-brand">{index + 1}</span><div className="min-w-0 flex-1"><div className="font-bold">{milestone.title}</div><div className="mt-1 text-sm text-muted">{milestone.detail}</div></div><div className="font-bold text-brand">{milestone.amount}</div></div>)}</div></section>
         </article>
 
         <aside className="space-y-4">
           <div className="sticky top-24 rounded-3xl border border-line bg-white p-6 shadow-soft">
             <ApplyForm jobId={job.id} />
             <p className="mt-3 text-center text-xs leading-5 text-muted">
-              Applications use 8 credits. You can review your proposal before submitting.
+              Applications use 10 credits. You can review your proposal before submitting.
             </p>
 
             <div className="my-6 border-t border-line" />

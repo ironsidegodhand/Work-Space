@@ -23,6 +23,15 @@ const jobSchema = new Schema({
   posted: { type: String, required: true },
   featured: { type: Boolean, default: false },
   description: { type: String, required: true },
+  overview: { type: String, default: "" },
+  requirements: { type: [String], default: [] },
+  responsibilities: { type: [String], default: [] },
+  deliverables: { type: [String], default: [] },
+  acceptanceCriteria: { type: [String], default: [] },
+  experienceLevel: { type: String, default: "Intermediate to expert" },
+  commitment: { type: String, default: "Flexible, deliverable-based schedule" },
+  paymentStructure: { type: String, default: "Milestone-based payments" },
+  milestones: { type: [{ title: String, detail: String, amount: String }], default: [] },
   clientId: { type: String, default: null, index: true },
   status: { type: String, enum: ["OPEN", "CLOSED"], default: "OPEN", index: true },
 }, { timestamps: true });
@@ -52,6 +61,26 @@ const ledgerSchema = new Schema({
   note: { type: String },
 }, { timestamps: true });
 
+const chatMessageSchema = new Schema({
+  senderId: { type: String, required: true, index: true },
+  recipientId: { type: String, required: true, index: true },
+  senderName: { type: String, required: true },
+  senderRole: { type: String, enum: ["TALENT", "CLIENT", "ADMIN"], required: true },
+  text: { type: String, required: true, trim: true, maxlength: 4000 },
+  readAt: { type: Date, default: null },
+}, { timestamps: true });
+chatMessageSchema.index({ senderId: 1, recipientId: 1, createdAt: 1 });
+
+const activitySessionSchema = new Schema({
+  userId: { type: String, required: true, index: true },
+  startedAt: { type: Date, required: true, index: true },
+  lastSeenAt: { type: Date, required: true },
+  endedAt: { type: Date, default: null },
+  activeSeconds: { type: Number, default: 0, min: 0 },
+  status: { type: String, enum: ["ACTIVE", "COMPLETED"], default: "ACTIVE", index: true },
+}, { timestamps: true });
+activitySessionSchema.index({ userId: 1, status: 1, lastSeenAt: -1 });
+
 const talentProfileSchema = new Schema({
   clerkId: { type: String, unique: true, sparse: true, index: true },
   name: { type: String, required: true }, role: { type: String, required: true },
@@ -65,4 +94,6 @@ export const Job = mongoose.models.Job || mongoose.model("Job", jobSchema);
 export const Application = mongoose.models.Application || mongoose.model("Application", applicationSchema);
 export const Payment = mongoose.models.Payment || mongoose.model("Payment", paymentSchema);
 export const CreditLedger = mongoose.models.CreditLedger || mongoose.model("CreditLedger", ledgerSchema);
+export const ChatMessage = mongoose.models.ChatMessage || mongoose.model("ChatMessage", chatMessageSchema);
+export const ActivitySession = mongoose.models.ActivitySession || mongoose.model("ActivitySession", activitySessionSchema);
 export const TalentProfile = mongoose.models.TalentProfile || mongoose.model("TalentProfile", talentProfileSchema);

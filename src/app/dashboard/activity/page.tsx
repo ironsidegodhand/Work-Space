@@ -1,0 +1,15 @@
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, Clock3, Target, WalletCards } from "lucide-react";
+import { redirect } from "next/navigation";
+import { getAuthenticatedUser } from "@/lib/auth";
+import { listJobs } from "@/lib/repository";
+import { Badge, SectionTitle } from "@/components/ui";
+import { ActivityTracker } from "@/components/activity-tracker";
+
+export default async function ActivityPage() {
+  const user = await getAuthenticatedUser();
+  if (!user) redirect("/sign-in?redirect_url=/dashboard/activity");
+  const jobs = await listJobs();
+  const cards = [["Active contracts", "2", CheckCircle2], ["Assigned milestones", "5", Target], ["Time tracked this week", "12h 40m", Clock3], ["Earnings progress", "$2,480", WalletCards]] as const;
+  return <main className="container py-10"><div className="flex items-end justify-between gap-5"><div><Badge>DAILY ACTIVITY CENTER</Badge><h1 className="display mt-4 text-4xl font-bold">Keep your work moving.</h1><p className="mt-2 text-muted">Track focused time while you work and keep your next actions visible.</p></div><Link href="/dashboard" className="text-sm font-bold text-brand">Back to workspace</Link></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{cards.map(([label, value, Icon]) => <div key={label} className="rounded-2xl border border-line bg-white p-5 shadow-soft"><Icon className="text-brand" size={19}/><div className="display mt-5 text-2xl font-bold">{value}</div><div className="mt-1 text-sm text-muted">{label}</div></div>)}</div><div className="mt-8"><ActivityTracker /></div><div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_.7fr]"><section><SectionTitle eyebrow="UPCOMING DELIVERABLES" title="Your next best actions."/><div className="mt-6 space-y-3">{jobs.slice(0, 3).map((job, index) => <div key={job.id} className="flex items-center gap-4 rounded-2xl border border-line bg-white p-5"><span className="grid h-9 w-9 place-items-center rounded-full bg-mint text-sm font-bold text-brand">{index + 1}</span><div className="min-w-0 flex-1"><div className="truncate font-bold">{job.milestones?.[index % (job.milestones.length || 1)]?.title || "Submit project update"}</div><div className="mt-1 text-sm text-muted">{job.title}</div></div><span className="text-xs font-semibold text-brand">Due soon</span></div>)}</div></section><aside className="rounded-3xl bg-ink p-6 text-white"><Target className="text-mint"/><h2 className="display mt-6 text-2xl font-bold">Today’s focus</h2><p className="mt-3 text-sm leading-6 text-white/60">Keep this page open while you work. Your active session pauses when you leave the page.</p><div className="mt-7 h-2 rounded-full bg-white/10"><div className="h-2 w-3/4 rounded-full bg-brand"/></div><div className="mt-3 flex justify-between text-xs text-white/50"><span>Focus session</span><span>4h goal</span></div><Link href="/jobs" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-mint">Find another project <ArrowUpRight size={15}/></Link></aside></div></main>;
+}

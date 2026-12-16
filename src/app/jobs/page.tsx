@@ -5,11 +5,13 @@ import { Search, SlidersHorizontal } from "lucide-react";
 
 import { JobCard } from "@/components/job-card";
 import { Badge } from "@/components/ui";
-import type { Job } from "@/lib/data";
+import { marketplaceCategories, type Job } from "@/lib/data";
 
 export default function JobsPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
+  const [type, setType] = useState("All project types");
+  const [experience, setExperience] = useState("All experience levels");
   const [jobs, setJobs] = useState<Job[]>([]);
 
   useEffect(() => {
@@ -27,10 +29,12 @@ export default function JobsPage() {
         !normalizedQuery || searchableText.toLowerCase().includes(normalizedQuery);
       const matchesCategory =
         category === "All categories" || job.category === category;
+      const matchesType = type === "All project types" || job.type === type;
+      const matchesExperience = experience === "All experience levels" || job.experienceLevel === experience;
 
-      return matchesQuery && matchesCategory;
+      return matchesQuery && matchesCategory && matchesType && matchesExperience;
     });
-  }, [category, query]);
+  }, [category, experience, query, type, jobs]);
 
   const jobCategories = [...new Set(jobs.map((job) => job.category))];
 
@@ -70,16 +74,15 @@ export default function JobsPage() {
           className="rounded-xl border-0 bg-canvas px-4 py-3 text-sm outline-none"
         >
           <option>All categories</option>
-          {jobCategories.map((item) => (
+          {marketplaceCategories.map((item) => (
             <option key={item}>{item}</option>
           ))}
         </select>
-
-        <button className="flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-3 text-sm font-semibold">
-          <SlidersHorizontal size={16} />
-          Filters
-        </button>
+        <select value={type} onChange={(event) => setType(event.target.value)} className="rounded-xl border-0 bg-canvas px-4 py-3 text-sm outline-none"><option>All project types</option><option>Fixed price</option><option>Hourly</option><option>Ongoing</option></select>
+        <select value={experience} onChange={(event) => setExperience(event.target.value)} className="rounded-xl border-0 bg-canvas px-4 py-3 text-sm outline-none"><option>All experience levels</option><option>Intermediate to expert</option><option>Expert</option></select>
       </div>
+
+      <div className="mt-8 flex items-center gap-2 text-sm text-muted"><SlidersHorizontal size={16} className="text-brand" /> Browse by category, engagement type, budget, and experience level.</div>
 
       <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filteredJobs.map((job) => (
