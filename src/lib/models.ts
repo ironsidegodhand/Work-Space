@@ -5,6 +5,7 @@ const userSchema = new Schema({
   email: { type: String, required: true },
   name: { type: String, default: "" },
   role: { type: String, enum: ["TALENT", "CLIENT", "ADMIN"], default: "TALENT" },
+  btcPayoutAddress: { type: String, default: "", trim: true },
   // Credits are granted only when an administrator approves a payment.
   credits: { type: Number, default: 0, min: 0 },
 }, { timestamps: true });
@@ -47,7 +48,7 @@ applicationSchema.index({ jobId: 1, applicantId: 1 }, { unique: true });
 const paymentSchema = new Schema({
   userId: { type: String, required: true, index: true },
   packageId: { type: String, required: true },
-  network: { type: String, enum: ["BTC", "TRC20", "ERC20", "SOL"], required: true },
+  network: { type: String, enum: ["BTC"], required: true },
   transactionHash: { type: String, required: true, unique: true },
   amount: { type: Number, required: true },
   status: { type: String, enum: ["PENDING", "APPROVED", "REJECTED"], default: "PENDING" },

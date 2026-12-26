@@ -17,7 +17,7 @@ const packageAmounts: Record<string, number> = {
 
 const paymentSchema = z.object({
   packageId: z.enum(["starter", "momentum", "explore", "professional", "studio"]),
-  network: z.enum(["BTC", "TRC20", "ERC20", "SOL"]),
+  network: z.literal("BTC"),
   transactionHash: z.string().min(8),
   amount: z.number().positive(),
 }).superRefine((payment, context) => {

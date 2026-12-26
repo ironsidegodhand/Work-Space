@@ -8,6 +8,7 @@ export type AuthenticatedUser = {
   name: string;
   role: "TALENT" | "CLIENT" | "ADMIN";
   credits: number;
+  btcPayoutAddress?: string;
 };
 
 export const ADMIN_CLERK_USER_ID = "user_3NEY5Ebn02gmme6C3T0DjkEnGlF";
