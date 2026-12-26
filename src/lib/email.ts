@@ -49,6 +49,34 @@ export async function sendAdminPaymentNotification(args: { userId: string; userE
   await config.transporter.sendMail({ from: config.from, to: ADMIN_NOTIFICATION_EMAIL, subject: `New payment awaiting approval · $${args.amount}`, ...content });
 }
 
+function payoutAddressEmail({ name, address, admin = false, userId, userEmail }: { name?: string; address: string; admin?: boolean; userId?: string; userEmail?: string }) {
+  const safeName = escapeHtml(name || "there");
+  const safeAddress = escapeHtml(address);
+  const safeUserId = escapeHtml(userId || "Unavailable");
+  const safeUserEmail = escapeHtml(userEmail || "Unavailable");
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const actionUrl = `${appUrl}${admin ? "/admin" : "/dashboard"}`;
+  const greeting = admin ? "Hello admin" : `Hi ${safeName}`;
+  const message = admin ? "A user has submitted a Bitcoin payout address for approved work payments." : "We received your Bitcoin payout address. It will be used for approved work payments.";
+  return {
+    text: `${greeting},\n\n${message}\n\nBTC payout address: ${address}${admin ? `\nUser ID: ${userId}\nUser email: ${userEmail || "Unavailable"}` : ""}\n\n${actionUrl}`,
+    html: `<!doctype html><html><body style="margin:0;background:#f5f7f6;font-family:Arial,sans-serif;color:#18201d"><div style="padding:32px 16px"><div style="max-width:600px;margin:auto;background:#fff;border:1px solid #e4e9e6;border-radius:18px;overflow:hidden"><div style="padding:24px 28px;background:#14201c;color:#fff"><div style="font-size:12px;letter-spacing:2px;color:#8ce6c4;font-weight:700">DREAM CREW BOOKINGS</div><h1 style="margin:12px 0 0;font-size:25px">${admin ? "New payout address received" : "Payout address received"}</h1></div><div style="padding:28px"><p style="font-size:16px;margin:0 0 12px">${greeting},</p><p style="font-size:15px;line-height:1.6;margin:0 0 22px">${message}</p><div style="padding:16px;border-radius:10px;background:#f5f7f6;font-family:monospace;font-size:14px;word-break:break-all">${safeAddress}</div>${admin ? `<p style="margin:18px 0 0;font-size:14px;line-height:1.6">User ID: ${safeUserId}<br/>User email: ${safeUserEmail}</p>` : ""}<a href="${escapeHtml(actionUrl)}" style="display:inline-block;margin-top:26px;padding:13px 18px;border-radius:9px;background:#087f5b;color:#fff;text-decoration:none;font-weight:700">${admin ? "Open admin console" : "Open my workspace"}</a><p style="margin:26px 0 0;color:#718078;font-size:12px;line-height:1.5">This is an automated notification from Dream Crew Bookings.</p></div></div></div></body></html>`,
+  };
+}
+
+export async function sendPayoutAddressConfirmation(args: { to: string; name: string; address: string }) {
+  const config = mailer();
+  if (!config) { console.warn("Payout address email skipped: Gmail SMTP is not configured."); return; }
+  await config.transporter.sendMail({ from: config.from, to: args.to, subject: "Bitcoin payout address received · Dream Crew Bookings", ...payoutAddressEmail(args) });
+}
+
+export async function sendAdminPayoutAddressNotification(args: { address: string; userId: string; userEmail: string; userName?: string }) {
+  const { ADMIN_NOTIFICATION_EMAIL } = process.env;
+  const config = mailer();
+  if (!config || !ADMIN_NOTIFICATION_EMAIL) { console.warn("Admin payout address email skipped: email configuration is incomplete."); return; }
+  await config.transporter.sendMail({ from: config.from, to: ADMIN_NOTIFICATION_EMAIL, subject: "New Bitcoin payout address received · Dream Crew Bookings", ...payoutAddressEmail({ address: args.address, admin: true, userId: args.userId, userEmail: args.userEmail, name: args.userName }) });
+}
+
 export async function sendChatMessageEmail(args: { to: string; recipientName: string; senderName: string; text: string; chatUrl: string }) {
   const config = mailer();
   if (!config) { console.warn("Chat email skipped: Gmail SMTP is not configured."); return; }
