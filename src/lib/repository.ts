@@ -39,7 +39,7 @@ export async function getMarketplaceSummary() {
   return { jobCount, userCount, applicationCount, categoryCounts };
 }
 
-function toJob(input: unknown): JobType {
+export function toJob(input: unknown): JobType {
   const record = input as Record<string, unknown>;
   return {
     id: String(record.externalId || record._id), title: String(record.title), company: String(record.company), category: String(record.category),

@@ -183,7 +183,40 @@ const generatedJobs: Job[] = Array.from({ length: 60 }, (_, index) => {
   };
 });
 
-export const jobs = [...featuredJobs, ...generatedJobs];
+const easyJobs: Job[] = [
+  {
+    id: "easy-1", title: "Organize a small spreadsheet", company: "Pine & Paper", category: "Data Entry & Research", skills: ["Data Entry", "Google Sheets"], budget: "$40–$80", type: "Fixed price", duration: "1–2 days", location: "Worldwide", image: images[1], posted: "just now", description: "Clean up and organize a simple spreadsheet of customer and inventory information. Clear instructions and a template are provided.", ...projectDetails("Data Entry & Research", "a small spreadsheet organization task"),
+  },
+  {
+    id: "easy-2", title: "Write five short product descriptions", company: "Mango Market", category: "Writing & Translation", skills: ["Product Descriptions", "Writing"], budget: "$50–$100", type: "Fixed price", duration: "2–3 days", location: "Worldwide", image: images[2], posted: "just now", description: "Write five friendly product descriptions from a short brief and reference examples. This is a focused starter writing project.", ...projectDetails("Writing & Translation", "five short product descriptions"),
+  },
+  {
+    id: "easy-3", title: "Test a website signup flow", company: "Bright Path", category: "Quality Assurance & Software Testing", skills: ["Browser Testing", "Bug Reporting"], budget: "$60–$120", type: "Fixed price", duration: "1–2 days", location: "Worldwide", image: images[0], posted: "just now", description: "Follow a short checklist on a website, record anything unexpected, and submit screenshots with clear notes.", ...projectDetails("Quality Assurance & Software Testing", "a website signup flow test"),
+  },
+  {
+    id: "easy-4", title: "Schedule social media posts", company: "Little Lantern", category: "Digital Marketing", skills: ["Social Media", "Content Scheduling"], budget: "$75–$150", type: "Fixed price", duration: "2–4 days", location: "Worldwide", image: images[1], posted: "just now", description: "Schedule a prepared set of social media posts using a provided content calendar and brand guide.", ...projectDetails("Digital Marketing", "a social media scheduling task"),
+  },
+  {
+    id: "easy-5", title: "Create a simple Canva flyer", company: "Neighbourhood Co.", category: "Design & Creative", skills: ["Canva", "Layout Design"], budget: "$80–$160", type: "Fixed price", duration: "2–4 days", location: "Worldwide", image: images[0], posted: "just now", description: "Turn provided text and images into one clean event flyer in Canva. A reference style and one revision round are included.", ...projectDetails("Design & Creative", "a simple Canva event flyer"),
+  },
+  {
+    id: "easy-6", title: "Research ten potential suppliers", company: "Cedar Goods", category: "Data Entry & Research", skills: ["Web Research", "Data Collection"], budget: "$60–$120", type: "Fixed price", duration: "2–3 days", location: "Worldwide", image: images[2], posted: "just now", description: "Find ten suppliers that meet a short list of requirements and record their details in a provided spreadsheet.", ...projectDetails("Data Entry & Research", "a supplier research list"),
+  },
+  {
+    id: "easy-7", title: "Format a short business document", company: "Good Form Studio", category: "Virtual Assistance", skills: ["Microsoft Word", "Document Formatting"], budget: "$40–$90", type: "Fixed price", duration: "1–2 days", location: "Worldwide", image: images[1], posted: "just now", description: "Apply consistent headings, spacing, and page formatting to a short business document using a provided style example.", ...projectDetails("Virtual Assistance", "a short document formatting task"),
+  },
+  {
+    id: "easy-8", title: "Answer common customer questions", company: "Kindred Home", category: "Customer Service", skills: ["Customer Support", "Email"], budget: "$100–$200", type: "Ongoing", duration: "1–2 weeks", location: "Worldwide", image: images[0], posted: "just now", description: "Reply to a small set of common customer questions using approved response templates and escalate anything unusual.", ...projectDetails("Customer Service", "common customer support questions"),
+  },
+  {
+    id: "easy-9", title: "Transcribe a ten-minute audio clip", company: "Field Notes Media", category: "Writing & Translation", skills: ["Transcription", "Proofreading"], budget: "$35–$70", type: "Fixed price", duration: "1–2 days", location: "Worldwide", image: images[2], posted: "just now", description: "Transcribe a clear ten-minute interview recording and lightly proofread the final text against the audio.", ...projectDetails("Writing & Translation", "a short audio transcription"),
+  },
+  {
+    id: "easy-10", title: "Update contact details in a CRM", company: "Open Meadow", category: "Admin Support", skills: ["CRM", "Data Entry"], budget: "$50–$100", type: "Fixed price", duration: "1–2 days", location: "Worldwide", image: images[1], posted: "just now", description: "Update a small batch of contact records in a CRM using a provided spreadsheet and simple field-matching instructions.", ...projectDetails("Admin Support", "a small CRM update"),
+  },
+];
+
+export const jobs = [...featuredJobs, ...generatedJobs, ...easyJobs];
 
 export const categories = [
   { name: "Development & IT", count: "1,284", icon: "⌘" },

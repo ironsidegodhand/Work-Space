@@ -36,6 +36,8 @@ const jobSchema = new Schema({
   clientId: { type: String, default: null, index: true },
   status: { type: String, enum: ["OPEN", "CLOSED"], default: "OPEN", index: true },
 }, { timestamps: true });
+jobSchema.index({ status: 1, featured: -1, createdAt: -1 });
+jobSchema.index({ status: 1, category: 1, type: 1, experienceLevel: 1 });
 
 const applicationSchema = new Schema({
   jobId: { type: Schema.Types.ObjectId, ref: "Job", required: true, index: true },
