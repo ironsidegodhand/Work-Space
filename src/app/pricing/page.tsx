@@ -3,12 +3,14 @@ import { PricingPaymentGate } from "@/components/pricing-payment-gate";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { Payment } from "@/lib/models";
+import { redirect } from "next/navigation";
 
 const activationPlan = { name: "Full account activation", packageId: "explore", price: "$200", amount: 200, credits: "Full platform access" };
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<{ jobId?: string }> }) {
   const { jobId } = await searchParams;
   const user = await getAuthenticatedUser().catch(() => null);
+  if (user?.credits) redirect("/dashboard");
   let activationStatus: "NONE" | "PENDING" | "APPROVED" = "NONE";
   if (user) {
     await connectDB();

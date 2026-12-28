@@ -12,6 +12,8 @@ async function hasApprovedActivation() {
 }
 
 export async function ActivationPaymentBanner() {
+  const user = await getAuthenticatedUser().catch(() => null);
+  if (user?.credits) return null;
   const approved = await hasApprovedActivation();
 
   if (approved) return <aside className="border-b border-brand/30 bg-[#173d35] text-white" aria-label="Approved user participation information">
