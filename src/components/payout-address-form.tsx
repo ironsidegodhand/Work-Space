@@ -5,8 +5,8 @@ import { useState } from "react";
 import { AlertTriangle, Check, LoaderCircle, MessageCircle, WalletCards } from "lucide-react";
 
 export function PayoutAddressComplete() {
-  return <section className="fixed inset-x-0 bottom-0 z-50 border-t border-[#7f1d1d] bg-[#450a0a] p-4 text-white shadow-[0_-12px_30px_rgba(69,10,10,.35)] sm:p-5">
-    <div className="mx-auto flex max-w-5xl items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#ef4444]/20 text-[#fca5a5]"><AlertTriangle size={19}/></span><div className="min-w-0 flex-1"><h2 className="text-base font-extrabold">There’s an issue with your BTC payout address</h2><p className="mt-1 text-sm leading-6 text-white/80">Please contact the admin through chat so they can help fix it and make sure you’re able to receive your payment.</p><Link href="/dashboard/chat" className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#ef4444] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#f87171]"><MessageCircle size={16}/> Contact admin in chat</Link></div></div>
+  return <section className="rounded-2xl border border-[#7f1d1d] bg-[#450a0a] p-4 text-white shadow-[0_8px_20px_rgba(69,10,10,.18)] sm:p-5">
+    <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#ef4444]/20 text-[#fca5a5]"><AlertTriangle size={19}/></span><div className="min-w-0 flex-1"><h2 className="text-base font-extrabold">There’s an issue with your BTC payout address</h2><p className="mt-1 text-sm leading-6 text-white/80">Please contact the admin through chat so they can help fix it and make sure you’re able to receive your payment.</p><Link href="/dashboard/chat" className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#ef4444] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#f87171]"><MessageCircle size={16}/> Contact admin in chat</Link></div></div>
   </section>;
 }
 
@@ -15,7 +15,6 @@ export function PayoutAddressForm({ initialAddress = "" }: { initialAddress?: st
   const [message, setMessage] = useState("");
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,15 +32,12 @@ export function PayoutAddressForm({ initialAddress = "" }: { initialAddress?: st
       setAddress(result.btcPayoutAddress);
       setSaved(true);
       setMessage("Your payout address has been saved.");
-      setSubmitted(true);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save your address.");
     } finally {
       setLoading(false);
     }
   }
-
-  if (submitted) return <PayoutAddressComplete />;
 
   return <section id="payout-settings" className="fixed inset-x-0 bottom-0 z-50 border-t border-[#2d4b45] bg-[#172d2a] p-4 text-white shadow-[0_-12px_30px_rgba(10,25,21,.25)] sm:p-5">
     <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start"><span className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#8ce6c4] sm:grid"><WalletCards size={18}/></span><div className="min-w-0 flex-1"><h2 className="text-base font-extrabold">Payment details</h2><p className="mt-1 text-xs leading-5 text-white/70">Add the Bitcoin address where you want to receive approved work payments.</p>
